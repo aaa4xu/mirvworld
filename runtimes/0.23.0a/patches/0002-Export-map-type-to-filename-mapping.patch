@@ -1,0 +1,25 @@
+From dd9e581622b7c577d88f9c54abce22c6cb0943b3 Mon Sep 17 00:00:00 2001
+From: Aleksey Orekhovsky <aaa4xu@gmail.com>
+Date: Fri, 19 Dec 2025 18:15:36 +0700
+Subject: [PATCH] Export map type-to-filename mapping
+
+---
+ src/core/game/TerrainMapFileLoader.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/core/game/TerrainMapFileLoader.ts b/src/core/game/TerrainMapFileLoader.ts
+index 821209f9..4eb9eb29 100644
+--- a/src/core/game/TerrainMapFileLoader.ts
++++ b/src/core/game/TerrainMapFileLoader.ts
+@@ -22,7 +22,7 @@ interface NationMapModule {
+ }
+ 
+ // Mapping from GameMap enum values to file names
+-const MAP_FILE_NAMES: Record<GameMapType, string> = {
++export const MAP_FILE_NAMES: Record<GameMapType, string> = {
+   [GameMapType.World]: "WorldMap",
+   [GameMapType.WorldMapGiant]: "WorldMapGiant",
+   [GameMapType.Europe]: "Europe",
+-- 
+2.39.5 (Apple Git-154)
+
