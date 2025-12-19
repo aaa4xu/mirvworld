@@ -37,7 +37,7 @@ export class EventLog {
   }
 
   private console(level: Console['level'], message: string) {
-    this.events.push({ type: 'console', level, message });
+    this.events.push({ type: 'console', level, message, turn: this.turn });
   }
 
   private captureConsole() {

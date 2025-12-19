@@ -14,6 +14,7 @@ export type PlaybackStopped = z.infer<typeof PlaybackStopped>;
 
 export const Console = z.object({
   type: z.literal('console'),
+  turn: z.number(),
   level: z.enum(['log', 'info', 'warn', 'error']),
   message: z.string(),
 });
