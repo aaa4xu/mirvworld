@@ -9,7 +9,7 @@ import { GameImpl } from '../game/src/core/game/GameImpl.ts';
 import { GameRunner } from '../game/src/core/GameRunner.ts';
 import { Executor } from '../game/src/core/execution/ExecutionManager.ts';
 import { Cell, Nation, PlayerInfo, PlayerType } from '../game/src/core/game/Game.ts';
-import { EventLog, type MapDataLoaderV20 } from '@mirvworld/runtime';
+import { EventLog, type MapDataLoaderV20, ReplayProcessor } from '@mirvworld/runtime';
 import { Stats } from './Stats.ts';
 
 export class PlaybackEngine {
@@ -22,14 +22,7 @@ export class PlaybackEngine {
     const stats = new Stats(log);
     const runner = await this.createGameRunner(replay.info, stats, (e) => {});
 
-    log.playbackStarted();
-    for (let i = 0; i < replay.turns.length; i++) {
-      runner.addTurn(replay.turns[i]!);
-      runner.executeNextTick();
-    }
-    log.playbackStopped();
-
-    return log;
+    return ReplayProcessor.processWithLogging(replay.turns, runner, log);
   }
 
   private async createGameRunner(

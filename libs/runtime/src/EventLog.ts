@@ -1,7 +1,10 @@
 import type { Console, Event } from './Event.ts';
 
 export class EventLog {
+  private turn = -1;
+
   private readonly events: Event[] = [];
+
   private readonly originalConsole = {
     log: console.log.bind(console),
     info: console.info.bind(console),
@@ -17,6 +20,14 @@ export class EventLog {
   public playbackStopped() {
     this.events.push({ type: 'playback.stopped', time: Date.now() });
     this.releaseConsole();
+  }
+
+  public turnStarted(i: number) {
+    this.turn = i;
+  }
+
+  public turnEnded() {
+    this.turn = -1;
   }
 
   public captureConsolex(instance: any) {

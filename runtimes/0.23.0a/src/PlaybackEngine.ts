@@ -1,4 +1,4 @@
-import { EventLog, MapDataLoaderV1 } from '@mirvworld/runtime';
+import { EventLog, MapDataLoaderV1, ReplayProcessor } from '@mirvworld/runtime';
 import type { GameMap } from '../game/src/core/game/GameMap';
 import type { GameRecord, GameStartInfo } from '../game/src/core/Schemas';
 import { decompressGameRecord, simpleHash } from '../game/src/core/Util';
@@ -24,14 +24,7 @@ export class PlaybackEngine {
     const stats = new Stats(log);
     const runner = await this.createGameRunner(replay.info, stats, (u) => {});
     log.captureConsolex(consolex);
-    log.playbackStarted();
-    for (let i = 0; i < replay.turns.length; i++) {
-      runner.addTurn(replay.turns[i]!);
-      runner.executeNextTick();
-    }
-    log.playbackStopped();
-
-    return log;
+    return ReplayProcessor.processWithLogging(replay.turns, runner, log);
   }
 
   private async createGameRunner(
