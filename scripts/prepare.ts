@@ -24,8 +24,8 @@ const runtimes = await fs.readdir(runtimesPath);
 for (const runtime of runtimes) {
   const packageJson = await Bun.file(path.join(runtimesPath, runtime, 'package.json')).json();
   const gameRev = packageJson?.openfront?.rev;
-  if (!(typeof gameRev === 'string')) {
-    console.log(`[${runtime}] 🚧 Skipping, no rev found in package.json`);
+  if (!(typeof gameRev === 'string') || gameRev.length === 0) {
+    console.log(`- 🚧 ${runtime}: Skipping, no rev found in package.json`);
     continue;
   }
 
@@ -38,5 +38,5 @@ for (const runtime of runtimes) {
   }
 
   await $`git --git-dir=${gameRepoPath} worktree add ${gamePath} ${gameRev}`.quiet();
-  console.log(`[${runtime}] ✅ Ready`);
+  console.log(`- ✅ ${runtime}`);
 }
