@@ -12,5 +12,12 @@ export const PlaybackStopped = z.object({
 });
 export type PlaybackStopped = z.infer<typeof PlaybackStopped>;
 
-export const Event = z.discriminatedUnion('type', [PlaybackStarted, PlaybackStopped]);
+export const Console = z.object({
+  type: z.literal('console'),
+  level: z.enum(['log', 'info', 'warn', 'error']),
+  message: z.string(),
+});
+export type Console = z.infer<typeof Console>;
+
+export const Event = z.discriminatedUnion('type', [PlaybackStarted, PlaybackStopped, Console]);
 export type Event = z.infer<typeof Event>;

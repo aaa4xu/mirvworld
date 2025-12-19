@@ -12,6 +12,7 @@ import { Executor } from '../game/src/core/execution/ExecutionManager.ts';
 import { Cell, Nation, PlayerInfo, PlayerType } from '../game/src/core/game/Game.ts';
 import type { NationMap } from '../game/src/core/game/TerrainMapLoader.ts';
 import { Stats } from './Stats.ts';
+import { consolex } from '../game/src/core/Consolex.ts';
 
 export class PlaybackEngine {
   public constructor(private readonly mapLoader: MapDataLoaderV1<GameMap>) {}
@@ -22,7 +23,7 @@ export class PlaybackEngine {
     const log = new EventLog();
     const stats = new Stats(log);
     const runner = await this.createGameRunner(replay.info, stats, (u) => {});
-
+    log.captureConsolex(consolex);
     log.playbackStarted();
     for (let i = 0; i < replay.turns.length; i++) {
       runner.addTurn(replay.turns[i]!);
