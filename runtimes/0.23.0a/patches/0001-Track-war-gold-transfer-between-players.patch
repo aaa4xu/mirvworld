@@ -1,0 +1,24 @@
+From 58279353e0719c59b865824a0541a7504e58527e Mon Sep 17 00:00:00 2001
+From: Aleksey Orekhovsky <aaa4xu@gmail.com>
+Date: Fri, 19 Dec 2025 17:28:36 +0700
+Subject: [PATCH] Track war gold transfer between players
+
+---
+ src/core/execution/AttackExecution.ts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/core/execution/AttackExecution.ts b/src/core/execution/AttackExecution.ts
+index 42d36173..82ffef03 100644
+--- a/src/core/execution/AttackExecution.ts
++++ b/src/core/execution/AttackExecution.ts
+@@ -352,6 +352,7 @@ export class AttackExecution implements Execution {
+     );
+     this.target.removeGold(gold);
+     this._owner.addGold(gold);
++    this.mg.stats().goldWar(this._owner, this.target, gold);
+ 
+     for (let i = 0; i < 10; i++) {
+       for (const tile of this.target.tiles()) {
+-- 
+2.39.5 (Apple Git-154)
+
