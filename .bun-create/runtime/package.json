@@ -1,0 +1,20 @@
+{
+  "name": "runtime",
+  "openfront": {
+    "rev": "",
+    "assets": "game/resources/maps"
+  },
+  "module": "dist/index.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun build --outfile=dist/index.js index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "bun-create": {}
+}
