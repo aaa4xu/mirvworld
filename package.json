@@ -1,0 +1,16 @@
+{
+  "name": "mirvworld",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*",
+    "runtimes/*"
+  ],
+  "devDependencies": {
+    "@types/bun": "latest",
+    "prettier": "^3.7.4"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
