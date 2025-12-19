@@ -65,7 +65,7 @@ async function applyPatchStack(worktreePath: string, patchFiles: string[]): Prom
   if (patchFiles.length === 0) return;
 
   for (const patchFile of patchFiles) {
-    console.log(` ✏️ Applying ${path.basename(patchFile)}`);
+    console.log(`  ✏️ Applying ${path.basename(patchFile)}`);
     await $`git am --3way --rerere-autoupdate ${patchFile}`.cwd(worktreePath).quiet();
   }
 }
@@ -107,5 +107,8 @@ for (const entry of runtimeEntries) {
   await ensureCleanDetachedWorktree(gamePath);
   await applyPatchStack(gamePath, patchFiles);
 
-  console.log(`  ✅ Ready`);
+  console.log(`  📦 Building runtime`);
+  await $`bun run build`.cwd(runtimeDir).quiet();
+
+  console.log(`  🎉 Ready`);
 }
