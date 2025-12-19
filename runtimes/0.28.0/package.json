@@ -1,11 +1,12 @@
 {
   "name": "@mirvworld/runtime-0.28.0",
+  "openfront": {
+    "rev": "f4ed2a932fa02ab761a3e1b8d4d86516833ef0b1",
+    "assets": "game/resources/maps"
+  },
   "module": "dist/index.js",
   "type": "module",
   "private": true,
-  "openfront": {
-    "rev": "f4ed2a932fa02ab761a3e1b8d4d86516833ef0b1"
-  },
   "scripts": {
     "build": "bun build --outfile=dist/index.js index.ts"
   },
