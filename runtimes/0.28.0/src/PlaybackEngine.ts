@@ -1,5 +1,3 @@
-import type { Stats } from '../game/src/core/game/Stats.ts';
-import { StatsImpl } from '../game/src/core/game/StatsImpl.ts';
 import type { GameRecord, GameStartInfo } from '../game/src/core/Schemas';
 import { decompressGameRecord, simpleHash } from '../game/src/core/Util.ts';
 import type { ErrorUpdate, GameUpdateViewData } from '../game/src/core/game/GameUpdates.ts';
@@ -11,7 +9,8 @@ import { GameImpl } from '../game/src/core/game/GameImpl.ts';
 import { GameRunner } from '../game/src/core/GameRunner.ts';
 import { Executor } from '../game/src/core/execution/ExecutionManager.ts';
 import { Cell, Nation, PlayerInfo, PlayerType } from '../game/src/core/game/Game.ts';
-import type { MapDataLoaderV20 } from '@mirvworld/runtime';
+import { EventLog, type MapDataLoaderV20 } from '@mirvworld/runtime';
+import { Stats } from './Stats.ts';
 
 export class PlaybackEngine {
   public constructor(private readonly mapLoader: MapDataLoaderV20<MapManifest>) {}
@@ -19,15 +18,18 @@ export class PlaybackEngine {
   public async process(record: GameRecord) {
     const replay = decompressGameRecord(record);
 
-    const stats = new StatsImpl();
+    const log = new EventLog();
+    const stats = new Stats(log);
     const runner = await this.createGameRunner(replay.info, stats, (e) => {});
 
+    log.playbackStarted();
     for (let i = 0; i < replay.turns.length; i++) {
       runner.addTurn(replay.turns[i]!);
       runner.executeNextTick();
     }
+    log.playbackStopped();
 
-    return stats;
+    return log;
   }
 
   private async createGameRunner(
