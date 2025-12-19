@@ -10,3 +10,5 @@ export async function play(replay: unknown, assets: AssetLoader) {
   // @TODO
   throw new Error('Not implemented');
 }
+
+export const rev = packageJson.openfront.rev;

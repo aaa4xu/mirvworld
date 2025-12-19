@@ -18,3 +18,5 @@ export async function play(replay: unknown, assets: AssetLoader) {
   const engine = new PlaybackEngine(mapLoader);
   return await engine.process(record);
 }
+
+export const rev = packageJson.openfront.rev;
