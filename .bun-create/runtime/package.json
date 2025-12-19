@@ -11,7 +11,8 @@
     "build": "bun build --outfile=dist/index.js index.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@mirvworld/runtime": "workspace:*"
   },
   "peerDependencies": {
     "typescript": "^5"
