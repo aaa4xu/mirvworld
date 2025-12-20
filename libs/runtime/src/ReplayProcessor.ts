@@ -1,17 +1,27 @@
-import type { EventLog } from './EventLog.ts';
+import type { EventTarget } from './EventTarget/EventTarget.ts';
 
+/**
+ * Utility that replays turns through a runner while forwarding events to a metric target.
+ */
 export class ReplayProcessor {
-  public static processWithLogging<T>(turns: ReadonlyArray<T>, runner: GameRunner<T>, log: EventLog): EventLog {
-    log.playbackStarted();
+  public static processWithLogging<T>(
+    turns: ReadonlyArray<T>,
+    runner: GameRunner<T>,
+    target: EventTarget,
+    consolex?: Record<string, Function>,
+  ): EventTarget {
+    target.captureConsole(consolex);
+    target.playbackStarted();
     for (let i = 0; i < turns.length; i++) {
-      log.turnStarted(i);
+      target.turnStarted(i);
       runner.addTurn(turns[i]!);
       runner.executeNextTick();
-      log.turnEnded();
+      target.turnEnded();
     }
-    log.playbackStopped();
+    target.playbackEnded();
+    target.releaseConsole();
 
-    return log;
+    return target;
   }
 }
 

@@ -1,4 +1,4 @@
-import { EventLog, MapDataLoaderV1, ReplayProcessor } from '@mirvworld/runtime';
+import { type EventTarget, MapDataLoaderV1, ReplayProcessor } from '@mirvworld/runtime';
 import type { GameMap } from '../game/src/core/game/GameMap';
 import type { GameRecord, GameStartInfo } from '../game/src/core/Schemas';
 import { decompressGameRecord, simpleHash } from '../game/src/core/Util';
@@ -17,14 +17,12 @@ import { consolex } from '../game/src/core/Consolex.ts';
 export class PlaybackEngine {
   public constructor(private readonly mapLoader: MapDataLoaderV1<GameMap>) {}
 
-  public async process(record: GameRecord) {
+  public async process(record: GameRecord, target: EventTarget) {
     const replay = decompressGameRecord(record);
 
-    const log = new EventLog();
-    const stats = new Stats(log);
+    const stats = new Stats(target);
     const runner = await this.createGameRunner(replay.info, stats, (u) => {});
-    log.captureConsolex(consolex);
-    return ReplayProcessor.processWithLogging(replay.turns, runner, log);
+    ReplayProcessor.processWithLogging(replay.turns, runner, target, consolex);
   }
 
   private async createGameRunner(

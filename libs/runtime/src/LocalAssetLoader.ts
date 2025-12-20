@@ -1,6 +1,9 @@
 import path from 'node:path';
 import type { AssetLoader } from './AssetLoader.ts';
 
+/**
+ * Asset loader that reads bytes and JSON from a local filesystem root using Bun.
+ */
 export class LocalAssetLoader implements AssetLoader {
   public constructor(private readonly root: string) {}
 

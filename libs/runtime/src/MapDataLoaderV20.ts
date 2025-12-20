@@ -1,5 +1,8 @@
 import type { AssetLoader } from './AssetLoader.ts';
 
+/**
+ * Loader for the latest map assets that returns lazy accessors for map files.
+ */
 export class MapDataLoaderV20<T> {
   public constructor(
     private readonly loader: AssetLoader,

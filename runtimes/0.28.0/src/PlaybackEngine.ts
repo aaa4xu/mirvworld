@@ -9,20 +9,19 @@ import { GameImpl } from '../game/src/core/game/GameImpl.ts';
 import { GameRunner } from '../game/src/core/GameRunner.ts';
 import { Executor } from '../game/src/core/execution/ExecutionManager.ts';
 import { Cell, Nation, PlayerInfo, PlayerType } from '../game/src/core/game/Game.ts';
-import { EventLog, type MapDataLoaderV20, ReplayProcessor } from '@mirvworld/runtime';
+import { type EventTarget, type MapDataLoaderV20, ReplayProcessor } from '@mirvworld/runtime';
 import { Stats } from './Stats.ts';
 
 export class PlaybackEngine {
   public constructor(private readonly mapLoader: MapDataLoaderV20<MapManifest>) {}
 
-  public async process(record: GameRecord) {
+  public async process(record: GameRecord, target: EventTarget) {
     const replay = decompressGameRecord(record);
 
-    const log = new EventLog();
-    const stats = new Stats(log);
+    const stats = new Stats(target);
     const runner = await this.createGameRunner(replay.info, stats, (e) => {});
 
-    return ReplayProcessor.processWithLogging(replay.turns, runner, log);
+    ReplayProcessor.processWithLogging(replay.turns, runner, target);
   }
 
   private async createGameRunner(

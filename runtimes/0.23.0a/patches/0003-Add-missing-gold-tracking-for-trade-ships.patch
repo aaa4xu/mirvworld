@@ -1,0 +1,32 @@
+From 188c35696f782a944187d58b956023bf30214723 Mon Sep 17 00:00:00 2001
+From: Aleksey Orekhovsky <aaa4xu@gmail.com>
+Date: Fri, 19 Dec 2025 23:08:19 +0700
+Subject: [PATCH] Add missing gold tracking for trade ships
+
+---
+ src/core/execution/TradeShipExecution.ts | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/core/execution/TradeShipExecution.ts b/src/core/execution/TradeShipExecution.ts
+index 3094b938..f20a4a02 100644
+--- a/src/core/execution/TradeShipExecution.ts
++++ b/src/core/execution/TradeShipExecution.ts
+@@ -140,6 +140,7 @@ export class TradeShipExecution implements Execution {
+         MessageType.SUCCESS,
+         this.tradeShip!.owner().id(),
+       );
++      this.mg.stats().boatCapturedTrade(this.tradeShip!.owner(), this.origOwner, gold);
+     } else {
+       this.srcPort.owner().addGold(gold);
+       this._dstPort.owner().addGold(gold);
+@@ -153,6 +154,7 @@ export class TradeShipExecution implements Execution {
+         MessageType.SUCCESS,
+         this.srcPort.owner().id(),
+       );
++      this.mg.stats().boatArriveTrade(this.srcPort.owner(), this._dstPort.owner(), gold);
+     }
+     return;
+   }
+-- 
+2.39.5 (Apple Git-154)
+

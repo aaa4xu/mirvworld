@@ -1,5 +1,8 @@
 import type { AssetLoader } from './AssetLoader.ts';
 
+/**
+ * Loader for legacy map binaries that builds terrain data via a factory callback.
+ */
 export class MapDataLoaderV1<T> {
   public constructor(
     private readonly loader: AssetLoader,

@@ -1,0 +1,42 @@
+From 33e9bf79adb693c5a747131e601dff1d2eb998ca Mon Sep 17 00:00:00 2001
+From: Aleksey Orekhovsky <aaa4xu@gmail.com>
+Date: Fri, 19 Dec 2025 23:19:46 +0700
+Subject: [PATCH] Track gold donations between players
+
+---
+ src/core/game/PlayerImpl.ts | 4 +++-
+ src/core/game/Stats.ts      | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/core/game/PlayerImpl.ts b/src/core/game/PlayerImpl.ts
+index 49aa9177..d506f9ef 100644
+--- a/src/core/game/PlayerImpl.ts
++++ b/src/core/game/PlayerImpl.ts
+@@ -556,7 +556,9 @@ export class PlayerImpl implements Player {
+   }
+   donateGold(recipient: Player, gold: number): void {
+     this.sentDonations.push(new Donation(recipient, this.mg.ticks()));
+-    recipient.addGold(this.removeGold(gold));
++    const removedGold = this.removeGold(gold);
++    recipient.addGold(removedGold);
++    this.mg.stats().goldDonate(this, recipient, removedGold);
+     this.mg.displayMessage(
+       `Sent ${renderNumber(gold)} gold to ${recipient.name()}`,
+       MessageType.INFO,
+diff --git a/src/core/game/Stats.ts b/src/core/game/Stats.ts
+index e4f95758..be3feee5 100644
+--- a/src/core/game/Stats.ts
++++ b/src/core/game/Stats.ts
+@@ -79,6 +79,9 @@ export interface Stats {
+   // Player earns gold from workers
+   goldWork(player: Player, gold: number | bigint): void;
+ 
++  // Donate gold to another player
++  goldDonate(player: Player, target: Player, gold: number | bigint): void;
++
+   // Player builds a unit of type
+   unitBuild(player: Player, type: OtherUnitType): void;
+ 
+-- 
+2.39.5 (Apple Git-154)
+

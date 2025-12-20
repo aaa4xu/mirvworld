@@ -2,10 +2,10 @@ import type { Stats as GameStats } from '../game/src/core/game/Stats.ts';
 import type { Player, TerraNullius } from '../game/src/core/game/Game.ts';
 import type { NukeType, OtherUnitType, PlayerStats } from '../game/src/core/StatsSchemas.ts';
 import type { AllPlayersStats } from '../game/src/core/Schemas.ts';
-import { EventLog } from '@mirvworld/runtime';
+import { type EventTarget } from '@mirvworld/runtime';
 
 export class Stats implements GameStats {
-  public constructor(private readonly target: EventLog) {}
+  public constructor(private readonly target: EventTarget) {}
 
   attack(player: Player, target: Player | TerraNullius, troops: number | bigint): void {}
 
@@ -13,11 +13,15 @@ export class Stats implements GameStats {
 
   betray(player: Player): void {}
 
-  boatArriveTrade(player: Player, target: Player, gold: number | bigint): void {}
+  boatArriveTrade(player: Player, target: Player, gold: number | bigint): void {
+    this.target.goldFromTrade(player.smallID(), target.smallID(), gold);
+  }
 
   boatArriveTroops(player: Player, target: Player | TerraNullius, troops: number | bigint): void {}
 
-  boatCapturedTrade(player: Player, target: Player, gold: number | bigint): void {}
+  boatCapturedTrade(player: Player, target: Player, gold: number | bigint): void {
+    this.target.goldFromPiracy(player.smallID(), target.smallID(), gold);
+  }
 
   boatDestroyTrade(player: Player, target: Player): void {}
 
@@ -37,9 +41,17 @@ export class Stats implements GameStats {
     return null;
   }
 
-  goldWar(player: Player, captured: Player, gold: number | bigint): void {}
+  goldWar(player: Player, captured: Player, gold: number | bigint): void {
+    this.target.goldFromWar(player.smallID(), captured.smallID(), gold);
+  }
 
-  goldWork(player: Player, gold: number | bigint): void {}
+  goldWork(player: Player, gold: number | bigint): void {
+    this.target.goldFromWorkers(player.smallID(), gold);
+  }
+
+  goldDonate(player: Player, target: Player, gold: number | bigint): void {
+    this.target.goldFromDonation(player.smallID(), target.smallID(), gold);
+  }
 
   stats(): AllPlayersStats {
     return {};
