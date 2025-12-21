@@ -4,7 +4,7 @@ import { ConsoleLogMetric, ConsoleLogMetricValue } from './GameMetrics/ConsoleLo
 import { GoldFromPiracyMetric } from './GameMetrics/GoldFromPiracyMetric.ts';
 import { GoldFromTradeMetric } from './GameMetrics/GoldFromTradeMetric.ts';
 import { GoldFromWorkersMetric } from './GameMetrics/GoldFromWorkersMetric.ts';
-import { ProcessingTimeMetric } from './GameMetrics/ProcessingTimeMetric.ts';
+import { ProcessingTimeMetric, ProcessingTimeMetricValue } from './GameMetrics/ProcessingTimeMetric.ts';
 import { PerPlayerFromPlayerWindowedSumMetricValue } from './Metrics/PerPlayerFromPlayerWindowedSumMetric.ts';
 import { PerPlayerWindowedSumMetricValue } from './Metrics/PerPlayerWindowedSumMetric.ts';
 
@@ -26,7 +26,7 @@ export class ExampleMetricRecorder extends MetricRecorder<ExampleMetricRecorderV
 }
 
 export const ExampleMetricRecorderValue = z.object({
-  processingTime: z.number(),
+  processingTime: ProcessingTimeMetricValue,
   logs: ConsoleLogMetricValue,
   goldFromWorkers: PerPlayerWindowedSumMetricValue,
   goldFromTrade: PerPlayerFromPlayerWindowedSumMetricValue,
