@@ -1,4 +1,4 @@
-import type { EventTarget } from './EventTarget/EventTarget.ts';
+import type { EventSink } from './EventSink.ts';
 
 /**
  * Utility that replays turns through a runner while forwarding events to a metric target.
@@ -7,9 +7,9 @@ export class ReplayProcessor {
   public static processWithLogging<T extends { intents: unknown[] }>(
     turns: ReadonlyArray<T>,
     runner: GameRunner<T>,
-    target: EventTarget,
+    target: EventSink,
     consolex?: Record<string, Function>,
-  ): EventTarget {
+  ): EventSink {
     target.captureConsole(consolex);
     target.playbackStarted();
     for (let i = 0; i < turns.length; i++) {

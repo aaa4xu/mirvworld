@@ -1,8 +1,8 @@
-export interface EventTarget {
+export interface EventSink {
   playbackStarted(): void;
   playbackEnded(): void;
 
-  turnStarted(i: number, intentsLength: number): void;
+  turnStarted(i: number, intents: number): void;
   turnEnded(): void;
 
   captureConsole(consolex?: Record<string, Function>): void;

@@ -4,14 +4,14 @@ import type { AssetLoader } from './AssetLoader.ts';
 /**
  * Asset loader that reads bytes and JSON from a local filesystem root using Bun.
  */
-export class LocalAssetLoader implements AssetLoader {
+export class BunFileAssetLoader implements AssetLoader {
   public constructor(private readonly root: string) {}
 
-  bytes(filename: string): Promise<Uint8Array> {
+  public bytes(filename: string): Promise<Uint8Array> {
     return Bun.file(path.join(this.root, filename)).bytes();
   }
 
-  json<T>(filename: string): Promise<T> {
+  public json<T>(filename: string): Promise<T> {
     return Bun.file(path.join(this.root, filename)).json();
   }
 }

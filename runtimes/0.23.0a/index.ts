@@ -1,10 +1,10 @@
 import packageJson from './package.json';
 import { PlaybackEngine } from './src/PlaybackEngine';
-import { type AssetLoader, type EventTarget, MapDataLoaderV1 } from '@mirvworld/runtime';
+import { type AssetLoader, type EventSink, MapDataLoaderV1 } from '@mirvworld/runtime';
 import { MAP_FILE_NAMES } from './game/src/core/game/TerrainMapFileLoader.ts';
 import { GameMapImpl } from './game/src/core/game/GameMap.ts';
 
-export async function play(replay: unknown, assets: AssetLoader, target: EventTarget) {
+export async function play(replay: unknown, assets: AssetLoader, target: EventSink) {
   const record = typeof replay === 'string' ? JSON.parse(replay) : replay;
   if (record.gitCommit !== packageJson.openfront.rev) {
     throw new Error(`Unsupported replay version: ${record.gitCommit}. Expected: ${packageJson.openfront.rev}`);

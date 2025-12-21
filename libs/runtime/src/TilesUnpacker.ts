@@ -1,4 +1,4 @@
-import type { EventTarget } from './EventTarget/EventTarget.ts';
+import type { EventSink } from './EventSink.ts';
 
 export class TilesUnpacker {
   // State bits (Uint16Array)
@@ -8,7 +8,7 @@ export class TilesUnpacker {
   private static readonly DEFENSE_BONUS_BIT = 14;
   // Bit 15 still reserved
 
-  public constructor(private readonly target: EventTarget) {
+  public constructor(private readonly target: EventSink) {
     this.process = this.process.bind(this);
   }
 
