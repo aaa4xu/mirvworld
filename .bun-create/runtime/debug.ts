@@ -1,12 +1,10 @@
-import { ExampleMetricRecorder, LocalAssetLoader, ExampleMetricRecorderValue } from '@mirvworld/runtime';
 import packageJson from './package.json';
 import { play } from './index.ts';
+import { BunFileAssetLoader, DebugEventSink } from '@mirvworld/runtime';
 
 const startTime = Date.now();
-const metrics = new ExampleMetricRecorder();
-const assetLoader = new LocalAssetLoader(packageJson.openfront.assets);
-await play(await Bun.file('debug-replay.json').json(), assetLoader, metrics);
-const json = JSON.stringify(ExampleMetricRecorderValue.encode(metrics.value()), null, 2);
-await Bun.file('debug-events.json').write(json);
-await Bun.file('debug-events.json.zstd').write(await Bun.zstdCompress(json, { level: 17 }));
+const assetLoader = new BunFileAssetLoader(packageJson.openfront.assets);
+const debugEventSink = new DebugEventSink();
+await play(await Bun.file('debug-replay.json').json(), assetLoader, debugEventSink.proxy);
 console.log(`Done! Duration: ${Date.now() - startTime}ms`);
+console.log('Event counts:', debugEventSink.getCounts());
