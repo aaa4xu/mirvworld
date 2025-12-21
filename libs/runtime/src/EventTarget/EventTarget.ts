@@ -2,7 +2,7 @@ export interface EventTarget {
   playbackStarted(): void;
   playbackEnded(): void;
 
-  turnStarted(i: number): void;
+  turnStarted(i: number, intentsLength: number): void;
   turnEnded(): void;
 
   captureConsole(consolex?: Record<string, Function>): void;
