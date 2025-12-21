@@ -5,6 +5,7 @@ export class DebugEventSink {
 
   private readonly counts = new Map<string, number>();
   private readonly methodCache = new Map<string, (...args: unknown[]) => unknown>();
+  private log: [method: string, args: unknown[]][] = [];
 
   public constructor(private readonly target?: EventSink) {
     if (target) {
@@ -31,6 +32,10 @@ export class DebugEventSink {
     return Object.fromEntries(this.counts) as EventSinkCallCounts;
   }
 
+  public getLog() {
+    return this.log;
+  }
+
   public getCount(method: EventSinkMethod): number {
     return this.counts.get(method) ?? 0;
   }
@@ -39,6 +44,7 @@ export class DebugEventSink {
     for (const method of this.counts.keys()) {
       this.counts.set(method, 0);
     }
+    this.log = [];
   }
 
   private getHandler(method: string) {
@@ -49,6 +55,7 @@ export class DebugEventSink {
 
     const handler = (...args: unknown[]) => {
       this.counts.set(method, (this.counts.get(method) ?? 0) + 1);
+      this.log.push([method, args]);
 
       const target = this.target;
       if (!target) {
