@@ -15,7 +15,7 @@ export class ReplayProcessor {
     for (let i = 0; i < turns.length; i++) {
       const turn = turns[i]!;
       adapter.turnStarted(i, turn);
-      runner.addTurn(turns[i]!);
+      runner.addTurn(turn);
       runner.executeNextTick();
       adapter.turnEnded();
     }
