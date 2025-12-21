@@ -4,6 +4,7 @@ export * from './src/MapDataLoaderV20.ts';
 export * from './src/LocalAssetLoader.ts';
 export * from './src/ReplayProcessor.ts';
 export * from './src/ExampleMetricRecorder.ts';
+export * from './src/TilesUnpacker.ts';
 
 export * from './src/EventTarget/EventTarget.ts';
 export * from './src/EventTarget/Metric.ts';

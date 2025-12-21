@@ -1,4 +1,4 @@
-import { type EventTarget, MapDataLoaderV1, ReplayProcessor } from '@mirvworld/runtime';
+import { type EventTarget, MapDataLoaderV1, ReplayProcessor, TilesUnpacker } from '@mirvworld/runtime';
 import type { GameMap } from '../game/src/core/game/GameMap';
 import type { GameRecord, GameStartInfo } from '../game/src/core/Schemas';
 import { decompressGameRecord, simpleHash } from '../game/src/core/Util';
@@ -21,7 +21,8 @@ export class PlaybackEngine {
     const replay = decompressGameRecord(record);
 
     const stats = new Stats(target);
-    const runner = await this.createGameRunner(replay.info, stats, (u) => {});
+    const tilesUnpacker = new TilesUnpacker(target);
+    const runner = await this.createGameRunner(replay.info, stats, tilesUnpacker.process);
     ReplayProcessor.processWithLogging(replay.turns, runner, target, consolex);
   }
 

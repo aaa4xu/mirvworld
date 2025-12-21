@@ -85,6 +85,10 @@ export class MetricEventDispatcher implements EventTarget {
     this.#forward('goldFromWorkers', args);
   }
 
+  public tilesUpdate(...args: unknown[]): void {
+    this.#forward('tilesUpdate', args);
+  }
+
   #forward(event: EventMethod, args: unknown[]): void {
     for (const handler of this.#metricsHandlers[event] ?? []) {
       handler(...args);

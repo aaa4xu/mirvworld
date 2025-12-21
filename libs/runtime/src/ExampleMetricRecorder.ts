@@ -26,10 +26,10 @@ export class ExampleMetricRecorder extends MetricRecorder<ExampleMetricRecorderV
 }
 
 export const ExampleMetricRecorderValue = z.object({
-  processingTime: ProcessingTimeMetricValue,
-  logs: ConsoleLogMetricValue,
-  goldFromWorkers: PerPlayerWindowedSumMetricValue,
-  goldFromTrade: PerPlayerFromPlayerWindowedSumMetricValue,
-  goldFromPiracy: PerPlayerFromPlayerWindowedSumMetricValue,
+  processingTime: ProcessingTimeMetricValue.optional(),
+  logs: ConsoleLogMetricValue.optional(),
+  goldFromWorkers: PerPlayerWindowedSumMetricValue.optional(),
+  goldFromTrade: PerPlayerFromPlayerWindowedSumMetricValue.optional(),
+  goldFromPiracy: PerPlayerFromPlayerWindowedSumMetricValue.optional(),
 });
 export type ExampleMetricRecorderValue = z.infer<typeof ExampleMetricRecorderValue>;

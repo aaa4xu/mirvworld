@@ -13,4 +13,6 @@ export interface EventTarget {
   goldFromDonation(player: number, from: number, gold: number | bigint): void;
   goldFromTrade(player: number, from: number, gold: number | bigint): void;
   goldFromPiracy(player: number, from: number, gold: number | bigint): void;
+
+  tilesUpdate(tiles: Map<number, number>): void;
 }

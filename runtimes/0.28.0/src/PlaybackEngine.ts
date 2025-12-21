@@ -9,7 +9,7 @@ import { GameImpl } from '../game/src/core/game/GameImpl.ts';
 import { GameRunner } from '../game/src/core/GameRunner.ts';
 import { Executor } from '../game/src/core/execution/ExecutionManager.ts';
 import { Cell, Nation, PlayerInfo, PlayerType } from '../game/src/core/game/Game.ts';
-import { type EventTarget, type MapDataLoaderV20, ReplayProcessor } from '@mirvworld/runtime';
+import { type EventTarget, type MapDataLoaderV20, ReplayProcessor, TilesUnpacker } from '@mirvworld/runtime';
 import { Stats } from './Stats.ts';
 
 export class PlaybackEngine {
@@ -19,7 +19,8 @@ export class PlaybackEngine {
     const replay = decompressGameRecord(record);
 
     const stats = new Stats(target);
-    const runner = await this.createGameRunner(replay.info, stats, (e) => {});
+    const tilesUnpacker = new TilesUnpacker(target);
+    const runner = await this.createGameRunner(replay.info, stats, tilesUnpacker.process);
 
     ReplayProcessor.processWithLogging(replay.turns, runner, target);
   }
