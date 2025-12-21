@@ -7,8 +7,7 @@ export interface EventSink {
   playbackEnded(): void;
   turnStarted(i: number, intents: number): void;
   turnEnded(): void;
-  captureConsolex(consolex: Record<string, Function>): void;
-  releaseConsolex(): void;
+  log(message: string): void;
   // Gold income
   goldWork(player: number, gold: number | bigint): void;
   goldWar(player: number, from: number, gold: number | bigint): void;
@@ -37,4 +36,6 @@ export interface EventSink {
   unitUpgrade(player: number, type: UnitType): void;
   // Misc
   tilesUpdate(tiles: Map<number, number>): void;
+  // Player
+  playerKilled(player: number): void;
 }

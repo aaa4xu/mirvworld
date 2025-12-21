@@ -18,11 +18,11 @@ export class PlaybackEngine {
   public async process(record: GameRecord, target: EventSink) {
     const replay = decompressGameRecord(record);
 
-    const stats = new StatsAdapter(target);
+    using stats = new StatsAdapter(target);
     const tilesUnpacker = new TilesUnpacker(target);
     const runner = await this.createGameRunner(replay.info, stats, tilesUnpacker.process);
 
-    ReplayProcessor.processWithLogging(replay.turns, runner, target);
+    ReplayProcessor.processWithLogging(replay.turns, runner, stats);
   }
 
   private async createGameRunner(

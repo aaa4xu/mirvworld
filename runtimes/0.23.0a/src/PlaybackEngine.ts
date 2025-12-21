@@ -1,6 +1,6 @@
 import { type EventSink, MapDataLoaderV1, ReplayProcessor, TilesUnpacker } from '@mirvworld/runtime';
 import type { GameMap } from '../game/src/core/game/GameMap';
-import type { GameRecord, GameStartInfo } from '../game/src/core/Schemas';
+import type { GameRecord, GameStartInfo, Turn } from '../game/src/core/Schemas';
 import { decompressGameRecord, simpleHash } from '../game/src/core/Util';
 import type { ErrorUpdate, GameUpdateViewData } from '../game/src/core/game/GameUpdates.ts';
 import { DefaultConfig } from '../game/src/core/configuration/DefaultConfig.ts';
@@ -20,10 +20,10 @@ export class PlaybackEngine {
   public async process(record: GameRecord, target: EventSink) {
     const replay = decompressGameRecord(record);
 
-    const stats = new StatsAdapter(target);
+    using stats = new StatsAdapter(target);
     const tilesUnpacker = new TilesUnpacker(target);
     const runner = await this.createGameRunner(replay.info, stats, tilesUnpacker.process);
-    ReplayProcessor.processWithLogging(replay.turns, runner, target, consolex);
+    ReplayProcessor.processWithLogging(replay.turns, runner, stats, consolex);
   }
 
   private async createGameRunner(
