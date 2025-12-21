@@ -5,43 +5,15 @@ import type { AllPlayersStats } from '../game/src/core/Schemas.ts';
 import { CommonStatsAdapter, type EventSink } from '@mirvworld/runtime';
 
 export class StatsAdapter extends CommonStatsAdapter implements Stats {
-  attack(player: Player, target: Player | TerraNullius, troops: number | bigint): void {}
+  public bombIntercept(player: Player, type: NukeType, count: number | bigint): void {
+    this.target.bombIntercept(player.smallID(), this.bombType(type), count);
+  }
 
-  attackCancel(player: Player, target: Player | TerraNullius, troops: number | bigint): void {}
+  public lobbyFillTime(fillTimeMs: number): void {}
 
-  betray(player: Player): void {}
-
-  boatArriveTroops(player: Player, target: Player | TerraNullius, troops: number | bigint): void {}
-
-  boatDestroyTrade(player: Player, target: Player): void {}
-
-  boatDestroyTroops(player: Player, target: Player, troops: number | bigint): void {}
-
-  boatSendTrade(player: Player, target: Player): void {}
-
-  boatSendTroops(player: Player, target: Player | TerraNullius, troops: number | bigint): void {}
-
-  bombIntercept(player: Player, type: NukeType, count: number | bigint): void {}
-
-  bombLand(player: Player, target: Player | TerraNullius, type: NukeType): void {}
-
-  bombLaunch(player: Player, target: Player | TerraNullius, type: NukeType): void {}
-
-  lobbyFillTime(fillTimeMs: number): void {}
-
-  numMirvsLaunched(): bigint {
+  public numMirvsLaunched(): bigint {
     return 0n;
   }
 
-  playerKilled(player: Player, tick: number): void {}
-
-  unitBuild(player: Player, type: OtherUnitType): void {}
-
-  unitCapture(player: Player, type: OtherUnitType): void {}
-
-  unitDestroy(player: Player, type: OtherUnitType): void {}
-
-  unitLose(player: Player, type: OtherUnitType): void {}
-
-  unitUpgrade(player: Player, type: OtherUnitType): void {}
+  public playerKilled(player: Player, tick: number): void {}
 }

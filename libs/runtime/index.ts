@@ -7,3 +7,5 @@ export * from './src/TilesUnpacker.ts';
 export * from './src/EventSink.ts';
 export * from './src/CommonStatsAdapter.ts';
 export * from './src/DebugEventSink.ts';
+export * from './src/UnitType.ts';
+export * from './src/BombType.ts';
