@@ -10,7 +10,7 @@ export class ReplayProcessor {
     target: EventSink,
     consolex?: Record<string, Function>,
   ): EventSink {
-    target.captureConsole(consolex);
+    consolex && target.captureConsolex(consolex);
     target.playbackStarted();
     for (let i = 0; i < turns.length; i++) {
       const turn = turns[i]!;
@@ -20,7 +20,7 @@ export class ReplayProcessor {
       target.turnEnded();
     }
     target.playbackEnded();
-    target.releaseConsole();
+    consolex && target.releaseConsolex();
 
     return target;
   }

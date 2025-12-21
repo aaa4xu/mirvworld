@@ -5,8 +5,8 @@ export interface EventSink {
   turnStarted(i: number, intents: number): void;
   turnEnded(): void;
 
-  captureConsole(consolex?: Record<string, Function>): void;
-  releaseConsole(): void;
+  captureConsolex(consolex: Record<string, Function>): void;
+  releaseConsolex(): void;
 
   goldFromWorkers(player: number, gold: number | bigint): void;
   goldFromWar(player: number, from: number, gold: number | bigint): void;
