@@ -1,9 +1,56 @@
 import type { EventSink } from './EventSink.ts';
 import { UnitType } from './UnitType.ts';
 import { BombType } from './BombType.ts';
+import type { ReplayProcessorAdapter } from './ReplayProcessor.ts';
 
-export class CommonStatsAdapter {
+export class CommonStatsAdapter<T extends { intents: unknown[] }> implements ReplayProcessorAdapter<T>, Disposable {
+  private restoreConsolex: (() => void) | undefined;
+  private originalConsole = {
+    log: console.log.bind(console),
+    info: console.info.bind(console),
+    warn: console.warn.bind(console),
+    error: console.error.bind(console),
+  };
+
   public constructor(protected readonly target: EventSink) {}
+
+  public playbackStarted() {
+    this.captureConsole();
+    this.target.playbackStarted();
+  }
+
+  public playbackEnded() {
+    this.target.playbackEnded();
+    this.releaseConsole();
+  }
+
+  public turnStarted(i: number, turn: T): void {
+    this.target.turnStarted(i, turn.intents.length);
+  }
+
+  public turnEnded(): void {
+    this.target.turnEnded();
+  }
+
+  public captureConsolex(consolex: Record<string, Function>): void {
+    const original = Object.fromEntries(Object.entries(consolex));
+
+    const target = this.target.log.bind(this.target);
+    for (const key of Object.keys(consolex)) {
+      consolex[key] = target;
+    }
+
+    this.restoreConsolex = () => {
+      for (const key of Object.keys(original)) {
+        consolex[key] = original[key]!;
+      }
+    };
+  }
+
+  public releaseConsolex(): void {
+    this.restoreConsolex && this.restoreConsolex();
+    this.restoreConsolex = undefined;
+  }
 
   public attack(player: Player, target: Player, troops: number | bigint): void {
     this.target.attack(player.smallID(), target.smallID(), troops);
@@ -113,6 +160,22 @@ export class CommonStatsAdapter {
     }
 
     return bombType[1];
+  }
+
+  private captureConsole() {
+    console.log = console.info = console.warn = console.error = this.target.log.bind(this.target);
+  }
+
+  private releaseConsole() {
+    console.log = this.originalConsole.log;
+    console.info = this.originalConsole.info;
+    console.warn = this.originalConsole.warn;
+    console.error = this.originalConsole.error;
+  }
+
+  public [Symbol.dispose](): void {
+    this.releaseConsolex();
+    this.releaseConsole();
   }
 }
 
