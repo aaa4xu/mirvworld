@@ -36,7 +36,7 @@ Metrics are event handlers that expose a `value()` snapshot. The dispatcher and 
 
 ### Built-in metrics
 
-- `ProcessingTimeMetric`: wall-clock time between `playbackStarted` and `playbackEnded`.
+- `ProcessingTimeMetric`: per-turn processing time and intent counts, plus total playback duration.
 - `ConsoleLogMetric`: captures console output and records which turns emitted each message.
 - `GoldFromWorkersMetric`: per-player gold from workers per window.
 - `GoldFromTradeMetric`: per-player and source-player gold from trade per window.
