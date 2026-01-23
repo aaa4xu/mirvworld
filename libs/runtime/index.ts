@@ -1,5 +1,5 @@
 export * from './src/AssetLoader.ts';
-export * from './src/MapDataLoaderV1.ts';
+export * from './src/MapDataLoaderV14.ts';
 export * from './src/MapDataLoaderV24.ts';
 export * from './src/MapDataLoaderV26.ts';
 export * from './src/LocalFileAssetLoader.ts';

@@ -1,4 +1,4 @@
-import { type EventSink, MapDataLoaderV1, ReplayProcessor, TilesUnpacker } from '@mirvworld/runtime';
+import { type EventSink, MapDataLoaderV14, ReplayProcessor, TilesUnpacker } from '@mirvworld/runtime';
 import type { GameMap } from '../game/src/core/game/GameMap';
 import type { GameRecord, GameStartInfo, Turn } from '../game/src/core/Schemas';
 import { decompressGameRecord, simpleHash } from '../game/src/core/Util';
@@ -15,7 +15,7 @@ import { StatsAdapter } from './StatsAdapter.ts';
 import { consolex } from '../game/src/core/Consolex.ts';
 
 export class PlaybackEngine {
-  public constructor(private readonly mapLoader: MapDataLoaderV1<GameMap>) {}
+  public constructor(private readonly mapLoader: MapDataLoaderV14<GameMap>) {}
 
   public async process(record: GameRecord, target: EventSink) {
     const replay = decompressGameRecord(record);
