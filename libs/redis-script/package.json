@@ -1,0 +1,13 @@
+{
+  "name": "@mirvworld/redis-script",
+  "module": "index.ts",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "zod": "^4.1.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5",
+    "zod": "^4.1.0"
+  },
+  "type": "module"
+}
