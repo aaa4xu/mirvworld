@@ -1,14 +1,37 @@
 import packageJson from './package.json';
-import { type AssetLoader } from '@mirvworld/runtime';
+import { PlaybackEngine } from './src/PlaybackEngine';
+import { GameMapType } from './game/src/core/game/Game';
+import { type AssetLoader, type EventSink, MapDataLoaderV20, type RuntimePackage } from '@mirvworld/runtime';
+import type { MapManifest } from './game/src/core/game/TerrainMapLoader.ts';
+import type { GameRecord } from './game/src/core/Schemas.ts';
 
-export async function play(replay: unknown, assets: AssetLoader) {
-  const record = typeof replay === 'string' ? JSON.parse(replay) : replay;
-  if (record.gitCommit !== packageJson.openfront.rev) {
-    throw new Error(`Unsupported replay version: ${record.gitCommit}. Expected: ${packageJson.openfront.rev}`);
+export class Runtime implements RuntimePackage {
+  public static readonly assets = packageJson.openfront.assets;
+  public static readonly name = packageJson.name;
+  public static readonly rev = packageJson.openfront.rev;
+
+  private readonly mapLoader: MapDataLoaderV20<MapManifest>;
+
+  public static create(loader: AssetLoader) {
+    return new Runtime(loader);
   }
 
-  // @TODO
-  throw new Error('Not implemented');
-}
+  public constructor(loader: AssetLoader) {
+    this.mapLoader = new MapDataLoaderV20<MapManifest>(loader, GameMapType);
+  }
 
-export const rev = packageJson.openfront.rev;
+  public play(replay: unknown, target: EventSink): Promise<void> {
+    const engine = new PlaybackEngine(this.mapLoader);
+    return engine.process(this.ensureValidReplay(replay), target);
+  }
+
+  private ensureValidReplay(replay: unknown): GameRecord {
+    const record = typeof replay === 'string' ? JSON.parse(replay) : replay;
+
+    if (record.gitCommit !== Runtime.rev) {
+      throw new Error(`Unsupported replay version: ${record.gitCommit}. Expected: ${Runtime.rev}`);
+    }
+
+    return record;
+  }
+}

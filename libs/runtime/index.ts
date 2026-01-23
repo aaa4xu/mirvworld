@@ -9,3 +9,5 @@ export * from './src/CommonStatsAdapter.ts';
 export * from './src/DebugEventSink.ts';
 export * from './src/UnitType.ts';
 export * from './src/BombType.ts';
+export * from './src/RuntimePackage.ts';
+export * from './src/RuntimePackageFactory.ts';
