@@ -9,11 +9,11 @@ import { GameImpl } from '../game/src/core/game/GameImpl.ts';
 import { GameRunner } from '../game/src/core/GameRunner.ts';
 import { Executor } from '../game/src/core/execution/ExecutionManager.ts';
 import { Cell, Nation, PlayerInfo, PlayerType } from '../game/src/core/game/Game.ts';
-import { type EventSink, type MapDataLoaderV20, ReplayProcessor, TilesUnpacker } from '@mirvworld/runtime';
+import { type EventSink, type MapDataLoaderV26, ReplayProcessor, TilesUnpacker } from '@mirvworld/runtime';
 import { StatsAdapter } from './StatsAdapter.ts';
 
 export class PlaybackEngine {
-  public constructor(private readonly mapLoader: MapDataLoaderV20<MapManifest>) {}
+  public constructor(private readonly mapLoader: MapDataLoaderV26<MapManifest>) {}
 
   public async process(record: GameRecord, target: EventSink) {
     const replay = decompressGameRecord(record);

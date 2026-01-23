@@ -1,7 +1,7 @@
 import packageJson from './package.json';
 import { PlaybackEngine } from './src/PlaybackEngine';
 import { GameMapType } from './game/src/core/game/Game';
-import { type AssetLoader, type EventSink, MapDataLoaderV20, type RuntimePackage } from '@mirvworld/runtime';
+import { type AssetLoader, type EventSink, MapDataLoaderV26, type RuntimePackage } from '@mirvworld/runtime';
 import type { MapManifest } from './game/src/core/game/TerrainMapLoader.ts';
 import type { GameRecord } from './game/src/core/Schemas.ts';
 
@@ -10,14 +10,14 @@ export class Runtime implements RuntimePackage {
   public static readonly name = packageJson.name;
   public static readonly rev = packageJson.openfront.rev;
 
-  private readonly mapLoader: MapDataLoaderV20<MapManifest>;
+  private readonly mapLoader: MapDataLoaderV26<MapManifest>;
 
   public static create(loader: AssetLoader) {
     return new Runtime(loader);
   }
 
   public constructor(loader: AssetLoader) {
-    this.mapLoader = new MapDataLoaderV20<MapManifest>(loader, GameMapType);
+    this.mapLoader = new MapDataLoaderV26<MapManifest>(loader, GameMapType);
   }
 
   public play(replay: unknown, target: EventSink): Promise<void> {
