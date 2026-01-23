@@ -1,0 +1,29 @@
+{
+  "name": "@mirvworld/runtime-0.29.0",
+  "openfront": {
+    "rev": "ac56fccd8e17009d6a6e45eb7610be2d08b357d9",
+    "assets": "game/resources/maps"
+  },
+  "module": "dist/index.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun build --outfile=dist/index.js index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@mirvworld/runtime": "workspace:*",
+    "colord": "^2.9.3",
+    "colorjs.io": "^0.5.2",
+    "dompurify": "^3.1.7",
+    "intl-messageformat": "^10.7.16",
+    "jose": "^6.0.10",
+    "nanoid": "^3.3.6",
+    "obscenity": "^0.4.3",
+    "seedrandom": "^3.0.5",
+    "zod": "^4.0.5"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
